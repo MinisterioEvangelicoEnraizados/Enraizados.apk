@@ -11,7 +11,7 @@
 <meta name="description" content="Sistema de Gestão — Ministério Evangélico Enraizados">
 <title>Ministério Evangélico Enraizados</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
 
 <!-- PWA Manifest inline -->
 <script>
@@ -104,20 +104,23 @@ button{-webkit-user-select:none;user-select:none;cursor:pointer}
   border:1px solid rgba(196,154,42,.25);border-radius:var(--r20);
   padding:clamp(28px,5vw,48px) clamp(20px,5vw,44px) clamp(24px,4vw,40px);
   width:100%;max-width:400px;box-shadow:var(--sh-xl);
+  text-align:center;
 }
 .login-logo{
-  width:72px;height:72px;border-radius:50%;border:2px solid rgba(196,154,42,.4);
+  width:90px;height:90px;border-radius:50%;border:3px solid rgba(196,154,42,.4);
   background:linear-gradient(135deg,var(--o700),var(--o900));
   display:flex;align-items:center;justify-content:center;
-  margin:0 auto 18px;font-size:30px;box-shadow:0 0 32px rgba(196,154,42,.12);
+  margin:0 auto 18px;font-size:36px;box-shadow:0 0 32px rgba(196,154,42,.12);
+  overflow:hidden;
 }
+.login-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .login-card h1{
   font-family:'Cinzel',serif;font-size:clamp(15px,4vw,18px);font-weight:700;
   color:var(--g900);text-align:center;letter-spacing:.6px;line-height:1.3;margin-bottom:4px;
 }
 .login-sub{text-align:center;font-size:10px;color:var(--o300);letter-spacing:3px;text-transform:uppercase;margin-bottom:28px}
 .login-div{height:1px;background:linear-gradient(to right,transparent,rgba(196,154,42,.3),transparent);margin-bottom:24px}
-.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;text-align:left}
 .fld label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--g900);text-transform:uppercase}
 .fld input{
   background:rgba(0,0,0,.35);border:1px solid rgba(92,107,46,.4);
@@ -130,7 +133,7 @@ button{-webkit-user-select:none;user-select:none;cursor:pointer}
 .login-err{
   background:rgba(139,42,42,.2);border:1px solid rgba(139,42,42,.5);
   border-radius:var(--r6);padding:10px 14px;font-size:13px;color:var(--red-light);
-  margin-bottom:14px;display:none;align-items:center;gap:8px;
+  margin-bottom:14px;display:none;align-items:center;gap:8px;text-align:left;
 }
 .login-err.show{display:flex}
 .login-btn{
@@ -143,6 +146,11 @@ button{-webkit-user-select:none;user-select:none;cursor:pointer}
 .login-btn:hover{filter:brightness(1.05);box-shadow:0 6px 24px rgba(196,154,42,.35)}
 .login-btn:active{transform:scale(.98)}
 .login-hint{text-align:center;font-size:11px;color:rgba(168,184,122,.3);margin-top:14px}
+.login-verse{
+  margin-top:20px;padding:12px;border-top:1px solid rgba(196,154,42,.15);
+  font-family:'Crimson Text',Georgia,serif;font-style:italic;
+  font-size:12px;color:var(--o300);line-height:1.6;text-align:center;
+}
 
 /* ═══════════════════════════ APP SHELL ═══════════════════════════ */
 #main-app{
@@ -169,7 +177,7 @@ button{-webkit-user-select:none;user-select:none;cursor:pointer}
   transition:border-color var(--t);min-width:46px;
 }
 .tb-logo:active{transform:scale(.95)}
-.tb-logo img{width:100%;height:100%;object-fit:cover}
+.tb-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .tb-logo .lph{font-size:18px;color:var(--o300)}
 .tb-logo .lov{
   position:absolute;inset:0;background:rgba(0,0,0,.5);
@@ -216,7 +224,7 @@ button{-webkit-user-select:none;user-select:none;cursor:pointer}
 
 /* ── SIDEBAR (desktop only) ── */
 .sidebar{
-  width:210px;flex-shrink:0;
+  width:220px;flex-shrink:0;
   background:linear-gradient(to bottom,var(--o900),#0F1409);
   border-right:1px solid rgba(92,107,46,.2);
   padding:16px 0;
@@ -286,6 +294,7 @@ button{-webkit-user-select:none;user-select:none;cursor:pointer}
   border-top:1px solid rgba(196,154,42,.2);
   transform:translateY(100%);transition:transform .25s cubic-bezier(.4,0,.2,1);
   box-shadow:0 -8px 32px rgba(0,0,0,.5);border-radius:var(--r14) var(--r14) 0 0;
+  max-height:70vh;overflow-y:auto;
 }
 .more-drawer.open{transform:translateY(0)}
 .drawer-handle{width:36px;height:3px;background:rgba(255,255,255,.15);border-radius:4px;margin:10px auto 4px}
@@ -360,6 +369,10 @@ button{-webkit-user-select:none;user-select:none;cursor:pointer}
 .btn-olive:hover{filter:brightness(1.1)}
 .btn-blue{background:linear-gradient(135deg,#1E5F7A,#2E8BAA);color:var(--white)}
 .btn-blue:hover{filter:brightness(1.1);box-shadow:0 4px 14px rgba(46,139,170,.3)}
+.btn-green{background:linear-gradient(135deg,#2E7D32,#43A047);color:var(--white)}
+.btn-green:hover{filter:brightness(1.1);box-shadow:0 4px 14px rgba(46,125,50,.3)}
+.btn-purple{background:linear-gradient(135deg,#6A1B9A,#8E24AA);color:var(--white)}
+.btn-purple:hover{filter:brightness(1.1);box-shadow:0 4px 14px rgba(106,27,154,.3)}
 .btn-ghost{background:transparent;border:1px solid rgba(92,107,46,.35);color:var(--o300)}
 .btn-ghost:hover{border-color:var(--o400);color:var(--white);background:rgba(92,107,46,.15)}
 .btn-del{background:transparent;border:1px solid rgba(139,42,42,.3);color:var(--red-light);padding:8px 10px;font-size:11px;min-height:36px}
@@ -459,6 +472,17 @@ td.mono{font-family:'Cinzel',serif;font-size:12px}
 .form-actions .btn{flex:1;justify-content:center;min-height:46px}
 @media(min-width:400px){.form-actions .btn{flex:0 auto}}
 
+/* ── CERTIFICADOS ── */
+.cert-card{
+  background:linear-gradient(145deg,rgba(36,48,14,.6),rgba(18,18,18,.8));
+  border:1px solid rgba(92,107,46,.2);border-radius:var(--r10);
+  padding:20px;text-align:center;margin-bottom:12px;cursor:pointer;
+  transition:all var(--t);
+}
+.cert-card:hover{border-color:var(--g700);box-shadow:var(--sh-md)}
+.cert-card:active{transform:scale(.98)}
+.cert-icon{font-size:40px;margin-bottom:8px}
+
 /* ── BIRTHDAY ── */
 .mscroll{display:flex;gap:5px;flex-wrap:nowrap;padding:12px 16px 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .mtab{background:transparent;border:1px solid rgba(92,107,46,.22);color:var(--o400);padding:7px 13px;border-radius:20px;font-size:11px;font-weight:600;transition:all var(--t);white-space:nowrap;min-height:36px}
@@ -498,7 +522,7 @@ td.mono{font-family:'Cinzel',serif;font-size:12px}
 .rl{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:var(--g900);letter-spacing:.8px}
 .rv{font-family:'Cinzel',serif;font-size:clamp(18px,5vw,22px);font-weight:700}
 .sec-pad{padding:14px 16px}
-.sec-lbl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.sec-lbl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;color:var(--g900)}
 
 /* ── SETTINGS ── */
 .stt{font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g900);margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid rgba(92,107,46,.18)}
@@ -610,9 +634,10 @@ function render(){
 
 // ═══ LOGIN ═══
 function renderLogin(){
+  const logoEl=ST.logo?`<img src="${ST.logo}" alt="Logo">`:`✝`;
   return`<div id="login-screen">
     <div class="login-card">
-      <div class="login-logo">✝</div>
+      <div class="login-logo">${logoEl}</div>
       <h1>${NOME_IGREJA}</h1>
       <p class="login-sub">Sistema de Gestão</p>
       <div class="login-div"></div>
@@ -621,6 +646,13 @@ function renderLogin(){
       <div class="fld"><label>Senha</label><input id="l-p" type="password" placeholder="••••••••" autocomplete="current-password"></div>
       <button class="login-btn" onclick="doLogin()">ENTRAR</button>
       <p class="login-hint">Padrão: admin / 1234</p>
+      <div class="login-verse">
+        "Portanto, assim como vocês receberam Cristo Jesus, o Senhor,<br>
+        continuem a viver nele, enraizados e edificados nele,<br>
+        firmados na fé, como foram ensinados,<br>
+        transbordando de gratidão."<br>
+        <strong>— Colossenses 2:6-7</strong>
+      </div>
     </div>
   </div>`;
 }
@@ -688,22 +720,25 @@ function renderSidebar(bdayN){
     <div class="ssec"><div class="ssec-title">Agenda</div>
       ${nav('aniversarios','🎂','Aniversariantes','bday-n',bdayN>0?bdayN:undefined)}
     </div>
+    <div class="ssec"><div class="ssec-title">Certificados</div>
+      ${nav('certificados','📜','Certificados','')}
+    </div>
     <div class="sb-foot"><div class="sb-foot-text">✝<br>Enraizados em Cristo<br>Colossenses 2:7</div></div>
   </aside>`;
 }
 
 // ═══ BOTTOM NAV (mobile) ═══
-// Main 4 tabs visible, "Mais" opens drawer
 const MAIN_TABS=[
   {id:'membros',icon:'✝',label:'Membros',cls:''},
   {id:'entradas',icon:'📥',label:'Entradas',cls:''},
-  {id:'dispensas',icon:'📤',label:'Saídas',cls:''},
+  {id:'certificados',icon:'📜',label:'Certificados',cls:''},
   {id:'aniversarios',icon:'🎂',label:'Aniversário',cls:'bday-b'},
   {id:'__more__',icon:'☰',label:'Mais',cls:''},
 ];
 const MORE_TABS=[
   {id:'congregados',icon:'🕊',label:'Congregados'},
   {id:'obreiros',icon:'⚓',label:'Obreiros'},
+  {id:'dispensas',icon:'📤',label:'Saídas'},
   {id:'relatorios',icon:'📊',label:'Relatórios'},
 ];
 function renderBnav(bdayN){
@@ -765,8 +800,243 @@ function renderSection(){
     case'dispensas':return renderDispensas();
     case'aniversarios':return renderBirthdays();
     case'relatorios':return renderReports();
+    case'certificados':return renderCertificados();
     default:return'';
   }
+}
+
+// ═══ CERTIFICADOS ═══
+function renderCertificados(){
+  return`<div class="panel">
+    <div class="panel-head">
+      <span class="ptitle">📜 Certificados</span>
+      <span style="font-size:11px;color:var(--o300)">Documentos oficiais da igreja</span>
+    </div>
+    <div style="padding:20px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+        <div class="cert-card" onclick="openCertificado('batismo')">
+          <div class="cert-icon">💧</div>
+          <h3 style="font-family:'Cinzel',serif;color:var(--g900);margin-bottom:8px">Certificado de Batismo</h3>
+          <p style="font-size:12px;color:var(--o300);line-height:1.5">Documento oficial de batismo nas águas, com versículo bíblico e campos personalizáveis.</p>
+          <button class="btn btn-blue" style="margin-top:12px;width:100%;justify-content:center" onclick="event.stopPropagation();openCertificado('batismo')">
+            🖨 Gerar Certificado
+          </button>
+        </div>
+        <div class="cert-card" onclick="openCertificado('apresentacao')">
+          <div class="cert-icon">👶</div>
+          <h3 style="font-family:'Cinzel',serif;color:var(--g900);margin-bottom:8px">Certificado de Apresentação</h3>
+          <p style="font-size:12px;color:var(--o300);line-height:1.5">Documento oficial de apresentação de crianças ao Senhor, com versículo bíblico e campos personalizáveis.</p>
+          <button class="btn btn-purple" style="margin-top:12px;width:100%;justify-content:center" onclick="event.stopPropagation();openCertificado('apresentacao')">
+            🖨 Gerar Certificado
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function openCertificado(tipo){
+  ST.modal={
+    type:'certificado',
+    certTipo:tipo,
+    form:{
+      nome:tipo==='batismo'?'':'',
+      dataEvento:hoje(),
+      pastor:'',
+      igreja:NOME_IGREJA,
+      local:'',
+      // Campos específicos
+      ...(tipo==='batismo'?{
+        dataNascimento:'',
+        batizadoPor:'',
+        testemunhas:''
+      }:{
+        nomePai:'',
+        nomeMae:'',
+        dataNascimentoCrianca:'',
+        apresentadoPor:''
+      })
+    }
+  };
+  render();
+}
+
+function renderCertificadoModal(){
+  const{form,certTipo}=ST.modal;
+  const isBatismo=certTipo==='batismo';
+  const title=isBatismo?'Certificado de Batismo':'Certificado de Apresentação';
+  
+  const body=`
+  <div class="fgrid">
+    <div class="fg full"><label>Igreja</label><input type="text" value="${esc(form.igreja||'')}" onchange="sf('igreja',this.value)"></div>
+    <div class="fg full"><label>${isBatismo?'Nome do Batizando':'Nome da Criança'} *</label><input type="text" value="${esc(form.nome||'')}" onchange="sf('nome',this.value)"></div>
+    ${isBatismo?`
+      <div class="fg"><label>Data de Nascimento</label><input type="date" value="${form.dataNascimento||''}" onchange="sf('dataNascimento',this.value)"></div>
+    `:`
+      <div class="fg"><label>Data de Nascimento da Criança</label><input type="date" value="${form.dataNascimentoCrianca||''}" onchange="sf('dataNascimentoCrianca',this.value)"></div>
+    `}
+    <div class="fg"><label>Data do ${isBatismo?'Batismo':'Evento'} *</label><input type="date" value="${form.dataEvento||''}" onchange="sf('dataEvento',this.value)"></div>
+    ${isBatismo?`
+      <div class="fg"><label>Batizado por</label><input type="text" value="${esc(form.batizadoPor||'')}" onchange="sf('batizadoPor',this.value)" placeholder="Nome do pastor/ministro"></div>
+    `:`
+      <div class="fg"><label>Nome do Pai</label><input type="text" value="${esc(form.nomePai||'')}" onchange="sf('nomePai',this.value)"></div>
+      <div class="fg"><label>Nome da Mãe</label><input type="text" value="${esc(form.nomeMae||'')}" onchange="sf('nomeMae',this.value)"></div>
+    `}
+    <div class="fg"><label>Pastor/Responsável</label><input type="text" value="${esc(form.pastor||'')}" onchange="sf('pastor',this.value)" placeholder="Nome do pastor"></div>
+    <div class="fg"><label>Local</label><input type="text" value="${esc(form.local||'')}" onchange="sf('local',this.value)" placeholder="${isBatismo?'Local do batismo':'Local da apresentação'}"></div>
+    ${isBatismo?`
+      <div class="fg full"><label>Testemunhas</label><input type="text" value="${esc(form.testemunhas||'')}" onchange="sf('testemunhas',this.value)" placeholder="Nomes das testemunhas (separados por vírgula)"></div>
+    `:`
+      <div class="fg"><label>Apresentado por</label><input type="text" value="${esc(form.apresentadoPor||'')}" onchange="sf('apresentadoPor',this.value)" placeholder="Nome do pastor/ministro"></div>
+    `}
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+    <button class="btn ${isBatismo?'btn-blue':'btn-purple'}" onclick="gerarCertificado('${certTipo}')">🖨 Gerar PDF</button>
+  </div>`;
+  
+  return mw(`📜 ${title}`,body);
+}
+
+function gerarCertificado(tipo){
+  const{form}=ST.modal;
+  if(!form.nome?.trim()){alert('O nome é obrigatório.');return}
+  if(!form.dataEvento){alert('A data do evento é obrigatória.');return}
+  
+  const isBatismo=tipo==='batismo';
+  const logoTag=ST.logo?`<img src="${ST.logo}" alt="Logo" style="width:80px;height:80px;border-radius:50%;object-fit:cover">`:`<div style="width:80px;height:80px;border-radius:50%;background:#3D4A1A;display:flex;align-items:center;justify-content:center;font-size:40px;color:#C49A2A">✝</div>`;
+  const dataFmt=new Date(form.dataEvento+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+  
+  const versiculo=isBatismo?
+    {text:'"Portanto, fomos sepultados com ele na morte por meio do batismo, a fim de que, assim como Cristo foi ressuscitado dos mortos mediante a glória do Pai, também nós vivamos uma vida nova."',ref:'Romanos 6:4'}:
+    {text:'"Então disse Jesus: Deixem vir a mim as crianças e não as impeçam; pois o Reino dos céus pertence aos que são semelhantes a elas."',ref:'Mateus 19:14'};
+  
+  const tituloCert=isBatismo?'CERTIFICADO DE BATISMO':'CERTIFICADO DE APRESENTAÇÃO';
+  const textoCert=isBatismo?
+    `Certificamos que <strong>${esc(form.nome)}</strong>${form.dataNascimento?`, nascido(a) em ${new Date(form.dataNascimento+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}`:''}, foi batizado(a) nas águas no dia <strong>${dataFmt}</strong>${form.batizadoPor?`, pelo(a) pastor(a) <strong>${esc(form.batizadoPor)}</strong>`:''}${form.local?`, em <strong>${esc(form.local)}</strong>`:''}, conforme a ordem de Nosso Senhor Jesus Cristo.`:
+    `Certificamos que <strong>${esc(form.nome)}</strong>${form.dataNascimentoCrianca?`, nascido(a) em ${new Date(form.dataNascimentoCrianca+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}`:''}${form.nomePai||form.nomeMae?`, ${form.nomePai&&form.nomeMae?`filho(a) de <strong>${esc(form.nomePai)}</strong> e <strong>${esc(form.nomeMae)}</strong>`:form.nomePai?`filho(a) de <strong>${esc(form.nomePai)}</strong>`:`filho(a) de <strong>${esc(form.nomeMae)}</strong>`}`:''}, foi apresentado(a) ao Senhor no dia <strong>${dataFmt}</strong>${form.apresentadoPor?`, pelo(a) <strong>${esc(form.apresentadoPor)}</strong>`:''}${form.local?`, em <strong>${esc(form.local)}</strong>`:''}, em dedicação ao Senhor Jesus Cristo.`;
+  
+  const html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${tituloCert}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff;font-family:'Crimson Text',Georgia,serif;color:#2c2c2c;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.cert{
+  width:297mm;max-width:100%;min-height:210mm;
+  border:6px double #3D4A1A;
+  padding:40px 50px;
+  position:relative;
+  background:linear-gradient(135deg,#fdfcf8 0%,#f8f6f0 50%,#fdfcf8 100%);
+  page-break-after:always;
+  display:flex;flex-direction:column;
+}
+.cert::before{
+  content:'';position:absolute;top:10px;left:10px;right:10px;bottom:10px;
+  border:2px solid rgba(196,154,42,.3);
+  pointer-events:none;
+}
+.border-ornament{
+  position:absolute;top:15px;left:15px;right:15px;bottom:15px;
+  border:1px solid rgba(61,74,26,.15);
+  pointer-events:none;
+}
+.header{text-align:center;margin-bottom:25px;position:relative;z-index:1}
+.logo{margin:0 auto 15px}
+.logo img{border:3px solid #C49A2A}
+.church-name{font-family:'Cinzel',serif;font-size:22px;font-weight:700;color:#3D4A1A;letter-spacing:2px;margin-bottom:5px}
+.church-sub{font-size:10px;color:#666;letter-spacing:4px;text-transform:uppercase}
+.title{
+  font-family:'Great Vibes',cursive;
+  font-size:42px;color:#C49A2A;text-align:center;
+  margin:20px 0;letter-spacing:2px;position:relative;z-index:1;
+}
+.title::after{
+  content:'';display:block;width:100px;height:2px;
+  background:linear-gradient(to right,transparent,#C49A2A,transparent);
+  margin:8px auto 0;
+}
+.body-text{text-align:justify;font-size:15px;line-height:2.2;margin:15px 30px;position:relative;z-index:1;text-indent:2em}
+.verse{
+  text-align:center;font-style:italic;font-size:13px;
+  color:#5C6B2E;margin:20px 40px;padding:15px;
+  border-top:1px solid rgba(61,74,26,.2);
+  border-bottom:1px solid rgba(61,74,26,.2);
+  line-height:1.8;position:relative;z-index:1;
+}
+.verse-ref{font-weight:700;color:#3D4A1A;margin-top:5px;font-style:normal;font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px}
+.signatures{display:flex;justify-content:space-around;margin-top:30px;position:relative;z-index:1;flex-wrap:wrap;gap:20px}
+.sig-block{text-align:center;min-width:180px}
+.sig-line{border-top:1px solid #3D4A1A;width:200px;margin:0 auto 5px}
+.sig-name{font-family:'Great Vibes',cursive;font-size:22px;color:#3D4A1A}
+.sig-label{font-size:10px;color:#666;letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+.footer{
+  margin-top:auto;text-align:center;font-size:9px;
+  color:#999;letter-spacing:1px;padding-top:15px;
+  border-top:1px solid rgba(61,74,26,.1);position:relative;z-index:1;
+}
+.watermark{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:120px;color:rgba(61,74,26,.04);
+  font-family:'Cinzel',serif;pointer-events:none;z-index:0;
+}
+@media print{
+  body{padding:0;background:#fff}
+  .cert{border:none;box-shadow:none;max-width:100%;padding:30px 50px}
+  @page{size:A4 landscape;margin:0}
+}
+</style></head>
+<body>
+<div class="cert">
+  <div class="border-ornament"></div>
+  <div class="watermark">✝</div>
+  <div class="header">
+    <div class="logo">${logoTag}</div>
+    <div class="church-name">${esc(form.igreja||NOME_IGREJA)}</div>
+    <div class="church-sub">Igreja Evangélica</div>
+  </div>
+  <div class="title">${tituloCert}</div>
+  <div class="body-text">${textoCert}</div>
+  <div class="verse">
+    ${versiculo.text}<br>
+    <div class="verse-ref">${versiculo.ref}</div>
+  </div>
+  <div class="signatures">
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-name">${esc(form.pastor||'_________________')}</div>
+      <div class="sig-label">Pastor(a)</div>
+    </div>
+    ${isBatismo?`
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-name">${esc(form.nome)}</div>
+      <div class="sig-label">Batizando(a)</div>
+    </div>
+    ${form.testemunhas?`
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-name">${esc(form.testemunhas)}</div>
+      <div class="sig-label">Testemunhas</div>
+    </div>`:''}
+    `:`
+    ${form.nomePai||form.nomeMae?`
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div class="sig-name">${esc(form.nomePai||'')} ${form.nomeMae?'& '+esc(form.nomeMae):''}</div>
+      <div class="sig-label">Pais</div>
+    </div>`:''}
+    `}
+  </div>
+  <div class="footer">
+    ${esc(form.local||'')}${form.local&&dataFmt?' — ':''}${dataFmt}<br>
+    "Enraizados em Cristo" — Colossenses 2:7
+  </div>
+</div>
+<script>window.onload=function(){window.print()}<\/script></body></html>`;
+  
+  const w=window.open('','_blank');
+  if(w){w.document.write(html);w.document.close()}
+  else{alert('Por favor, permita pop-ups para gerar o certificado.')}
 }
 
 // ═══ PEOPLE ═══
@@ -809,16 +1079,80 @@ function renderPeople(type){
 function setSearch(t,v){ST.search[t]=v;render()}
 function openNew(type){ST.modal={type:'person',entity:type,editing:null,form:{}};render()}
 function openEdit(type,id){const r=ST[type].find(x=>x.id===id);if(!r)return;ST.modal={type:'person',entity:type,editing:id,form:{...r}};render()}
-function removeRec(type,id){if(!confirm('Remover este registro?'))return;ST[type]=ST[type].filter(r=>r.id!==id);autoSave(type,'Registro removido ✓');render()}
+function removeRec(type,id){
+  if(!confirm('Remover este registro?'))return;
+  if(type==='obreiros'){
+    const obreiro=ST.obreiros.find(r=>r.id===id);
+    if(obreiro&&obreiro.membroId){
+      const membroCorrespondente=ST.membros.find(m=>m.id===obreiro.membroId);
+      if(membroCorrespondente&&confirm('Este obreiro foi automaticamente cadastrado como membro. Deseja remover também o registro de membro correspondente?')){
+        ST.membros=ST.membros.filter(m=>m.id!==obreiro.membroId);
+      }
+    }
+  }
+  ST[type]=ST[type].filter(r=>r.id!==id);
+  autoSave(type,'Registro removido ✓');
+  if(type==='obreiros')autoSave('membros','Registro de membro removido ✓');
+  render();
+}
+
 function saveRec(){
   const{entity,editing,form}=ST.modal;
   if(!form.nome?.trim()){alert('Nome é obrigatório.');return}
-  if(editing)ST[entity]=ST[entity].map(r=>r.id===editing?{...form,id:editing}:r);
-  else ST[entity]=[...ST[entity],{...form,id:uid()}];
-  autoSave(entity,'Cadastro salvo ✓');ST.modal=null;render();
+  if(editing){
+    ST[entity]=ST[entity].map(r=>r.id===editing?{...form,id:editing}:r);
+    if(entity==='obreiros'){
+      const obreiro=ST.obreiros.find(r=>r.id===editing);
+      if(obreiro&&obreiro.membroId){
+        const membroData={
+          id:obreiro.membroId,nome:form.nome,telefone:form.telefone||'',
+          email:form.email||'',endereco:form.endereco||'',
+          dataNascimento:form.dataNascimento||'',batizado:'—',
+          observacoes:`Obreiro(a) - ${form.cargo||'—'}`
+        };
+        ST.membros=ST.membros.map(m=>m.id===obreiro.membroId?membroData:m);
+        autoSave('membros','Membro atualizado ✓');
+      }
+    }
+  }else{
+    const newId=uid();
+    if(entity==='obreiros'){
+      const membroId=uid();
+      const membroData={
+        id:membroId,nome:form.nome,telefone:form.telefone||'',
+        email:form.email||'',endereco:form.endereco||'',
+        dataNascimento:form.dataNascimento||'',dataIngresso:hoje(),
+        batizado:'—',observacoes:`Obreiro(a) - ${form.cargo||'—'}`
+      };
+      ST.membros=[...ST.membros,membroData];
+      ST.obreiros=[...ST.obreiros,{...form,id:newId,membroId}];
+      autoSave('obreiros','Obreiro cadastrado ✓');
+      autoSave('membros','Membro criado automaticamente ✓');
+      toast('✅ Obreiro cadastrado e automaticamente adicionado como membro!');
+    }else{
+      ST[entity]=[...ST[entity],{...form,id:newId}];
+      autoSave(entity,'Cadastro salvo ✓');
+    }
+  }
+  ST.modal=null;render();
 }
 
 // ═══ ENTRADAS ═══
+function getAllPeopleForSelect(){
+  const allPeople=[];
+  ST.membros.forEach(m=>allPeople.push({id:m.id,nome:m.nome,tipo:'Membro'}));
+  ST.congregados.forEach(c=>{
+    if(!ST.membros.some(m=>m.nome===c.nome&&m.telefone===c.telefone))
+      allPeople.push({id:c.id,nome:c.nome,tipo:'Congregado'});
+  });
+  ST.obreiros.forEach(o=>{
+    if(!ST.membros.some(m=>m.nome===o.nome&&m.telefone===o.telefone))
+      allPeople.push({id:o.id,nome:o.nome,tipo:`Obreiro(a) - ${o.cargo||'—'}`});
+  });
+  allPeople.sort((a,b)=>a.nome.localeCompare(b.nome));
+  return allPeople;
+}
+
 function renderEntradas(){
   const flt=ST.filter.entradas,srch=ST.search.entradas||'',data=ST.entradas;
   const tD=data.filter(r=>r.tipo==='Dízimo').reduce((s,r)=>s+Number(r.valor||0),0);
@@ -828,7 +1162,7 @@ function renderEntradas(){
     :filtered.map(r=>`<tr>
       <td>${r.data||'—'}</td>
       <td><span class="badge ${r.tipo==='Dízimo'?'bdg-d':'bdg-o'}">${r.tipo}</span></td>
-      <td>${esc(r.membro||'—')}</td>
+      <td>${esc(r.membro||'—')}${r.tipoPessoa?` <small style="color:var(--o400);font-size:10px">(${esc(r.tipoPessoa)})</small>`:''}</td>
       <td class="mono" style="color:#6FCF97">${brl(r.valor)}</td>
       <td style="white-space:nowrap">
         <button class="btn btn-edt" onclick="openEditE('${r.id}')">✏</button>
@@ -865,8 +1199,9 @@ function openEditE(id){const r=ST.entradas.find(x=>x.id===id);if(!r)return;ST.mo
 function saveEntrada(){
   const{editing,form}=ST.modal;
   if(!form.valor||isNaN(form.valor)){alert('Informe um valor válido.');return}
-  if(editing)ST.entradas=ST.entradas.map(r=>r.id===editing?{...form,id:editing}:r);
-  else ST.entradas=[...ST.entradas,{...form,id:uid()}];
+  const tipoPessoa=form.tipoPessoa||'';
+  if(editing)ST.entradas=ST.entradas.map(r=>r.id===editing?{...form,id:editing,tipoPessoa}:r);
+  else ST.entradas=[...ST.entradas,{...form,id:uid(),tipoPessoa}];
   autoSave('entradas','Lançamento salvo ✓');ST.modal=null;render();
 }
 
@@ -990,7 +1325,7 @@ function renderReports(){
         <div class="fin-card"><span class="fa cr">${brl(tDisp)}</span><span class="fl">Dispensas</span></div>
         <div class="fin-card"><span class="fa" style="color:${saldo>=0?'#6FCF97':'#E88080'}">${brl(saldo)}</span><span class="fl">Saldo</span></div>
       </div>
-      <p class="sec-lbl" style="color:#7EB8D4">📥 Entradas (${ents.length})</p>
+      <p class="sec-lbl">📥 Entradas (${ents.length})</p>
       <div class="table-wrap">
         <table><thead><tr><th>Data</th><th>Tipo</th><th>Valor</th></tr></thead>
         <tbody>
@@ -1022,7 +1357,7 @@ function renderReports(){
 }
 function setRep(f,v){if(f==='mes'||f==='ano')ST.report[f]=Number(v);else ST.report[f]=v;render()}
 
-// ═══ PRINT ═══
+// ═══ PRINT REPORT ═══
 function printReport(){
   const{tipo,mes,ano}=ST.report;
   const ents=fprd(ST.entradas,tipo,mes,ano).sort((a,b)=>(a.data||'').localeCompare(b.data||''));
@@ -1105,6 +1440,7 @@ function renderModal(){
   if(m.type==='entrada')return renderEntradaModal();
   if(m.type==='dispensa')return renderDispensaModal();
   if(m.type==='settings')return renderSettingsModal();
+  if(m.type==='certificado')return renderCertificadoModal();
   return'';
 }
 function closeModal(){ST.modal=null;render()}
@@ -1130,6 +1466,9 @@ function renderPersonModal(){
     :f.t==='ta'?`<textarea rows="3" onchange="sf('${f.k}',this.value)">${esc(form[f.k]||'')}</textarea>`
     :`<input type="${f.t||'text'}" value="${esc(form[f.k]||'')}" onchange="sf('${f.k}',this.value)">`}
   </div>`).join('')}</div>
+  ${entity==='obreiros'?`<div style="margin-top:16px;padding:12px;background:rgba(196,154,42,.08);border:1px solid rgba(196,154,42,.2);border-radius:8px;font-size:11px;color:var(--g900);text-align:center">
+    💡 ${editing?'Ao salvar, os dados do membro correspondente também serão atualizados.':'Este obreiro também será automaticamente cadastrado como membro.'}
+  </div>`:''}
   <div class="form-actions">
     <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
     <button class="btn btn-gold" onclick="saveRec()">${editing?'Salvar':'Cadastrar'}</button>
@@ -1140,6 +1479,7 @@ function renderPersonModal(){
 // ── Entrada modal ──
 function renderEntradaModal(){
   const{editing,form}=ST.modal;
+  const allPeople=getAllPeopleForSelect();
   const body=`<div class="fgrid">
     <div class="fg"><label>Tipo *</label><select onchange="sf('tipo',this.value)">
       <option value="Dízimo" ${form.tipo==='Dízimo'?'selected':''}>Dízimo</option>
@@ -1147,10 +1487,13 @@ function renderEntradaModal(){
     </select></div>
     <div class="fg"><label>Data *</label><input type="date" value="${form.data||''}" onchange="sf('data',this.value)"></div>
     <div class="fg"><label>Valor (R$) *</label><input type="number" inputmode="decimal" step="0.01" min="0" value="${form.valor||''}" onchange="sf('valor',this.value)" placeholder="0,00"></div>
-    <div class="fg"><label>Membro</label><select onchange="sf('membro',this.value)">
-      <option value="">— Selecione —</option>
-      ${ST.membros.map(m=>`<option value="${esc(m.nome)}" ${form.membro===m.nome?'selected':''}>${esc(m.nome)}</option>`).join('')}
-    </select></div>
+    <div class="fg full"><label>Pessoa (Membro/Congregado/Obreiro)</label>
+      <select onchange="handleMembroSelect(this.value)">
+        <option value="">— Selecione —</option>
+        ${allPeople.map(p=>{const value=`${p.nome}|||${p.tipo}`;const currentValue=form.membro&&form.tipoPessoa?`${form.membro}|||${form.tipoPessoa}`:'';return`<option value="${esc(value)}" ${currentValue===value?'selected':''}>${esc(p.nome)} (${p.tipo})</option>`;}).join('')}
+        ${!allPeople.some(p=>(form.membro&&form.tipoPessoa)?`${p.nome}|||${p.tipo}`===`${form.membro}|||${form.tipoPessoa}`:false)&&form.membro?`<option value="${esc(form.membro)}|||${esc(form.tipoPessoa||'—')}" selected>${esc(form.membro)} (${esc(form.tipoPessoa||'—')})</option>`:''}
+      </select>
+    </div>
     <div class="fg full"><label>Descrição</label><input type="text" value="${esc(form.descricao||'')}" onchange="sf('descricao',this.value)" placeholder="Opcional…"></div>
   </div>
   <div class="form-actions">
@@ -1158,6 +1501,10 @@ function renderEntradaModal(){
     <button class="btn btn-gold" onclick="saveEntrada()">${editing?'Salvar':'Lançar'}</button>
   </div>`;
   return mw(editing?'Editar Lançamento':'Nova Entrada',body);
+}
+function handleMembroSelect(value){
+  if(!value){sf('membro','');sf('tipoPessoa','')}
+  else{const parts=value.split('|||');sf('membro',parts[0]);sf('tipoPessoa',parts[1]||'')}
 }
 
 // ── Dispensa modal ──
@@ -1239,7 +1586,7 @@ function saveSettings(){
 // ═══ SERVICE WORKER (offline support) ═══
 if('serviceWorker' in navigator){
   const sw=`
-    const CACHE='enraizados-v1';
+    const CACHE='enraizados-v2';
     const ASSETS=['.'];
     self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
     self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>caches.match('.')))));
